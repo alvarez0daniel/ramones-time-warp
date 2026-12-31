@@ -79,4 +79,5 @@ export function drawWorld(ctx, art, layout, hour, time) {
   drawBakery(ctx, art.background, layout, gold, night);
   drawVisitors(ctx, layout, seconds, night, flutter);
   drawTitle(ctx, layout);
+  return { gold, night };
 }

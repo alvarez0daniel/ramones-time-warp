@@ -1,3 +1,4 @@
+import { drawMail } from './mail.js';
 import { drawPenguin } from './penguin.js';
 import { createClock } from './clock.js';
 import { resize } from './layout.js';
@@ -45,7 +46,8 @@ function animate(now) {
   if (now - lastFrame < 39) return;
   lastFrame = now;
 
-  drawWorld(world, art, layout, clock.hour(now), now);
+  const light = drawWorld(world, art, layout, clock.hour(now), now);
+  drawMail(world, layout, clock.mailTime(now), reducedMotion.matches, light, scene.clientWidth);
   const strength = reducedMotion.matches ? 0 : clock.intensity(now);
   drawEffects(screen, layer, layout, strength, now);
   drawPenguin(screen, layout, now);
