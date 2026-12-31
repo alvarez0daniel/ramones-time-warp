@@ -1,0 +1,9 @@
+{
+  "name": "ramones-time-warp",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node server.js",
+    "test": "node --test"
+  }
+}

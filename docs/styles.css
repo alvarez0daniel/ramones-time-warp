@@ -1,0 +1,65 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  overflow: hidden;
+  background: #201833;
+}
+
+main {
+  position: relative;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+canvas {
+  image-rendering: pixelated;
+  display: block;
+}
+
+#scene {
+  position: absolute;
+  width: min(100%,195dvh);
+  left: 50%;
+  transform: translateX(-50%);
+  height: 100%;
+}
+
+
+button {
+  border: 0;
+  background: transparent;
+  padding: 0;
+  position: absolute;
+  left: 50%;
+  top: 93%;
+  transform: translate(-50%,-50%);
+  cursor: pointer;
+  touch-action: manipulation;
+  min-height: 44px;
+  transition: translate .15s;
+}
+
+
+button:hover {
+  translate: 0 -3px;
+}
+
+button:active {
+  translate: 0 2px;
+}
+
+button:focus-visible {
+  outline: 3px dashed white;
+  outline-offset: 4px;
+}
+
+#key {
+  width: 100%;
+}
+
+#error { position: absolute; top: 0; color: white; }
