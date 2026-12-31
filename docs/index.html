@@ -13,6 +13,15 @@
     <button type="button" aria-label="Time Warp" aria-pressed="false" disabled>
       <canvas id="key" width="107" height="29" aria-hidden="true"></canvas>
     </button>
+    <button id="mail" hidden aria-label="Open letter for Roz" aria-haspopup="dialog"></button>
+    <dialog aria-labelledby="greeting">
+      <form method="dialog"><button aria-label="Close letter">×</button></form>
+      <div class="seal" aria-hidden="true">♥</div>
+      <h1 id="greeting">Dear Roz,</h1>
+      <!-- Write your letter between the p tags. Blank lines separate paragraphs. -->
+      <p id="message"></p>
+      <footer>Daniel ♥</footer>
+    </dialog>
     <p id="error" role="alert" hidden></p>
     <noscript>Enable JavaScript to play the animation.</noscript>
   </main>

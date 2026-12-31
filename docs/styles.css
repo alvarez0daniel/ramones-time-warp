@@ -63,3 +63,21 @@ button:focus-visible {
 }
 
 #error { position: absolute; top: 0; color: white; }
+
+#mail { min-width:44px; border-radius:6px; }
+dialog {
+  width:min(90vw, 32rem); max-height:82dvh; color:#50283d;
+  padding:clamp(24px,6vw,48px); background:#fff8e7;
+  border:4px solid #45213b; outline:3px solid #ffa2ac; border-radius:5px;
+  box-shadow:inset 0 0 0 5px #ffc6bf, 0 10px 0 #45213b;
+  font:18px/1.65 Georgia,serif;
+}
+dialog::backdrop { background:#1a102dcc; }
+dialog form { position:sticky; top:0; height:0; }
+dialog button { left:auto; right:-18px; top:-18px; transform:none; width:44px;
+  background:#fff8e7; color:#802949; font-size:30px; border-radius:50%; }
+dialog button:focus-visible { outline-color:#802949; }
+.seal { text-align:center; font-size:32px; color:#cb355a; }
+h1, footer { font:italic 26px Georgia,serif; }
+footer { text-align:right; }
+#message { white-space:pre-wrap; overflow-wrap:anywhere; min-height:4em; }

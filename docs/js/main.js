@@ -1,3 +1,4 @@
+import { drawMail } from './mail.js';
 import { drawPenguin } from './penguin.js';
 import { createClock } from './clock.js';
 import { resize } from './layout.js';
@@ -53,6 +54,7 @@ function animate(now) {
   // The conversation uses elapsed milliseconds, independent of the sky.
   drawCharacter(art.daniel, daniel, 104, now);
   drawCharacter(art.roz, roz, 201, now);
+  drawMail(screen, layout, now, reducedMotion.matches);
   drawCaption(screen, layout);
 }
 
