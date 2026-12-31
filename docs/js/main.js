@@ -46,7 +46,8 @@ function animate(now) {
   if (now - lastFrame < 39) return;
   lastFrame = now;
 
-  drawWorld(world, art, layout, clock.hour(now), now);
+  const light = drawWorld(world, art, layout, clock.hour(now), now);
+  drawMail(world, layout, now, reducedMotion.matches, light, scene.clientWidth);
   const strength = reducedMotion.matches ? 0 : clock.intensity(now);
   drawEffects(screen, layer, layout, strength, now);
   drawPenguin(screen, layout, now);
@@ -54,7 +55,6 @@ function animate(now) {
   // The conversation uses elapsed milliseconds, independent of the sky.
   drawCharacter(art.daniel, daniel, 104, now);
   drawCharacter(art.roz, roz, 201, now);
-  drawMail(screen, layout, now, reducedMotion.matches);
   drawCaption(screen, layout);
 }
 

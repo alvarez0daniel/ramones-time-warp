@@ -40,14 +40,22 @@ const carrier = [
 ];
 let start;
 const clamp = n => Math.min(1,Math.max(0,n));
-export function drawMail(c, layout, now, reduced) {
+// Tint only the postal sprites, leaving the baked scenery untouched.
+const mailLayer = document.createElement('canvas');
+mailLayer.width = 124;
+mailLayer.height = 180;
+const c = mailLayer.getContext('2d');
+const offsetY = -53;
+
+export function drawMail(world, layout, now, reduced, { gold, night }, displayWidth) {
+  c.clearRect(0,0,mailLayer.width,mailLayer.height);
   start ??= now;
   const t = reduced ? 10 : (now-start)/1000;
   const delivered = t >= 4.5;
   c.save();
-  c.translate(0,layout.top);
+
   sidewalk(c);
-  c.translate(0,-64);
+  c.translate(0,offsetY);
   const ink = palette.k;
   function rect(x,y,w,h,color) {
     c.fillStyle=color;
@@ -78,16 +86,22 @@ export function drawMail(c, layout, now, reduced) {
   rect(83,172,24,2,'#ffbc79'); panel(88,182,14,9,'#ffe5ad');
   rect(92,186,6,1,'#a95156');
   if(t<8.4) {
-    const walk = t<3.8 || t>5.25;
-    const x = Math.round(-32+84*(clamp((t-.8)/3)-clamp((t-5.25)/3)));
-    const step = walk ? Math.sin(t*12) : 0;
-    const bob = Math.round(Math.abs(step)*3);
-    c.save(); c.translate(x,217); if(t>5.25)c.scale(-1,1);
-    rect(-18,-2,36,4,'#291c5066');
+    const returning = t > 5.25;
+    const progress = clamp((t - (returning ? 5.25 : .8))/3);
+    const travel = progress*84;
+    const x = Math.round(returning ? 52-travel : -32+travel);
+    // Six 14-pixel steps. The supporting foot cancels the body's travel.
+    const phase = (travel/14 + .5) % 2;
+    const bob = Math.round(2*Math.sin(Math.PI*(phase%1))**2);
+    c.save(); c.translate(x,218); if(returning)c.scale(-1,1);
+    rect(-16,-1,32,3,'#291c504d');
+    rect(-11,-1,22,2,'#291c5055');
     for(const side of [-1,1]) {
-      const foot = side*(6+step*5);
-      const lift = Math.max(0,side*Math.cos(t*12)*4)*(walk?1:0);
-      rect(side*6-4,-12-bob,8,10,ink);
+      const stride = (phase + (side===1 ? 1 : 0)) % 2;
+      const foot = side*5 + 7 - 14*Math.min(stride,2-stride);
+      const lift = stride>1 ? Math.round(5*Math.sin(Math.PI*(stride-1))) : 0;
+      rect(side*5-4,-13-bob,8,10+bob,ink);
+      rect((foot+side*5)/2-4,-9-lift/2,8,6,ink);
       panel(foot-5,-7-lift,13,8,palette.g);
     }
     carrier.forEach((row,j)=>[...row].forEach((key,i)=>{
@@ -112,13 +126,21 @@ export function drawMail(c, layout, now, reduced) {
       rect(95+side*20,dy-3,1,8,'#fffacd');
     }
     target.hidden=false;
-    const scale=c.canvas.clientWidth/layout.width;
+    const scale=displayWidth/layout.width;
     target.style.left='calc(50% - '+((layout.width/2-95)*scale)+'px)';
-    target.style.top=(layout.top+y-64)/layout.height*100+'%';
+    target.style.top=(layout.top+y+offsetY)/layout.height*100+'%';
     target.style.width=40*scale+'px';
     target.style.height=66/layout.height*100+'%';
   }
   c.restore();
+  c.save();
+  c.globalCompositeOperation = 'source-atop';
+  c.fillStyle = 'rgba(255,131,84,' + gold*.21 + ')';
+  c.fillRect(0,0,124,180);
+  c.fillStyle = 'rgba(24,30,105,' + night*.54 + ')';
+  c.fillRect(0,0,124,180);
+  c.restore();
+  world.drawImage(mailLayer,0,layout.top);
 }
 // The bike and rack are baked into the scenery. Keep those pixels in
 // front of the delivery by clipping the sidewalk around their silhouettes.
