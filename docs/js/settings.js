@@ -4,7 +4,7 @@ export const beatMs = 410;
 export const fallbackHour = 11;
 export const starCount = 87;
 export const warpParticles = 56;
-export const dateLabel = 'OCT 13, 2026';
+export const dateLabel = 'NOV 28, 2026';
 export const locationLabel = 'EUREKA, CA';
 
 // Each number selects a whole character from a five-pose strip.
