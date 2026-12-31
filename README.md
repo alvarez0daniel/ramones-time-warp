@@ -1,6 +1,6 @@
 # Ramone’s Time Warp
 
-*October 13, 2026 · Eureka, California*
+*November 28, 2026 · Eureka, California*
 
 Roz and I met up at Ramone’s for coffee at 11 in the morning on our third date. By the time we said goodbye it was 8 that night.
 
@@ -17,6 +17,8 @@ I wanted to make Roz a little GIF of the two of us sitting outside Ramone’s dr
 The part I really wanted to get across was how little sense I had of how long we’d been sitting there. I figured it’d be funny if you could watch the sun go down, the lights come on at Ramone’s and the sun come back up again and we’d still be in the middle of the same conversation.
 
 That’s what the **Time Warp** button does. The page starts at whatever time it is where you are. Hit the button and a whole day goes by in 24 seconds. Hit it again to go back to your local time.
+
+I looked up [the moon over Eureka that Saturday](https://aa.usno.navy.mil/api/rstt/oneday?date=2026-11-28&coords=40.8,-124.16&tz=-8). It was a waning gibbous, about three quarters lit. So when you hit Time Warp, every night you get the moon from November 28.
 
 ## The letter
 
