@@ -47,7 +47,7 @@ function animate(now) {
   lastFrame = now;
 
   const light = drawWorld(world, art, layout, clock.hour(now), now);
-  drawMail(world, layout, now, reducedMotion.matches, light, scene.clientWidth);
+  drawMail(world, layout, clock.mailTime(now), reducedMotion.matches, light, scene.clientWidth);
   const strength = reducedMotion.matches ? 0 : clock.intensity(now);
   drawEffects(screen, layer, layout, strength, now);
   drawPenguin(screen, layout, now);

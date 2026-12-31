@@ -21,6 +21,11 @@ export function createClock(readHour = localHour) {
   let origin = 0;
   let distance = 0;
   let duration = 0;
+  // Track extra delivery time separately so returning to local time never rewinds it.
+  let bonusMs = 0;
+  function mailTime(now) {
+    return now + bonusMs + (active ? 2 * Math.max(0, now - start) : 0);
+  }
   const speed = 24 / (cycleSeconds * 1000);
 
   function hour(now) {
@@ -37,6 +42,7 @@ export function createClock(readHour = localHour) {
   }
 
   function toggle(now) {
+    bonusMs = mailTime(now) - now;
     origin = hour(now);
     active = !active;
     start = now;
@@ -53,5 +59,5 @@ export function createClock(readHour = localHour) {
     return Math.max(0, 1 - (elapsed / Math.max(350, duration)) ** 3);
   }
 
-  return { hour, toggle, intensity };
+  return { hour, toggle, intensity, mailTime };
 }
