@@ -28,6 +28,8 @@ I ended up writing Roz a letter about that afternoon. And since I’d already go
 
 Watch the little frog come in from the left. He walks behind the bike, disappears behind me for a second, then pops out between us. Once he delivers the letter, tap the envelope or the red mailbox to read it. Reload the page if you missed him. If you have reduced motion turned on, the letter’s already there.
 
+The little red cup in the browser tab is the one we’re both holding when we raise our coffee.
+
 ## A few things I got hung up on
 
 I spent a surprising amount of time trying to keep my shirt attached to my shorts.
