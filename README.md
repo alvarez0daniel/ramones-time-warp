@@ -22,7 +22,7 @@ That’s what the **Time Warp** button does. The page starts at whatever time it
 
 I ended up writing Roz a letter about that afternoon. And since I’d already gone through the trouble of putting a coffee shop on the internet, I figured I might as well have somebody deliver it.
 
-Keep an eye on the sidewalk behind the bike. Once the mailman drops it off you can click or tap the envelope to read it. Reload the page if you missed him. If you have reduced motion turned on, the letter’s already there.
+Watch the little frog come in from the left. He walks behind the bike, disappears behind me for a second, then pops out between us. Once he delivers the letter, tap the envelope or the red mailbox to read it. Reload the page if you missed him. If you have reduced motion turned on, the letter’s already there.
 
 ## A few things I got hung up on
 
@@ -39,7 +39,9 @@ The bike was another one. It’s part of the background, so anything drawn over 
 
 Then I noticed he was floating over the planter.
 
-His feet are a little lower now. He also walks three times faster during Time Warp. The [clock](docs/js/clock.js) keeps track of how much ground he’s covered so he can pick up the pace halfway through a delivery and slow back down without skipping a step. The envelope speeds up with him. The two of us keep talking at our usual pace.
+His feet are a little lower now.
+
+When I tried it on my phone I realized I was standing in front of the mailbox. So I moved it right between us and gave the mailman a longer walk. It takes him about six and a half seconds to deliver the letter. He also walks three times faster during Time Warp. The [clock](docs/js/clock.js) keeps track of how much ground he’s covered so he can pick up the pace halfway through a delivery and slow back down without skipping a step. The envelope speeds up with him. The two of us keep talking at our usual pace.
 
 The letter itself stays still. I like the pixel lettering, but I also know how long that letter is. So the greeting and my name use [Pixelify Sans](docs/fonts/pixelify-sans-LICENSE.txt) and the rest uses [Chakra Petch](docs/fonts/chakra-petch-LICENSE.txt).
 
