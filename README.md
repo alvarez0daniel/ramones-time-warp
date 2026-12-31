@@ -2,74 +2,62 @@
 
 *October 13, 2026 · Eureka, California*
 
-Going into our third date, I was pretty sure I was going to tell Roz I thought we should just be friends.
+Roz and I met up at Ramone’s for coffee at 11 in the morning on our third date. By the time we said goodbye it was 8 that night.
 
-I’d already deleted all the dating apps. I didn’t really know what I wanted, and I was ready to stop looking for romance.
+What’s funny is I went into that date pretty convinced I was going to tell her I thought we should just be friends. I’d already spent a good amount of time trying to figure out how I was going to keep this woman in my life while simultaneously talking myself out of dating her.
 
-We met at Ramone’s for coffee at 11 a.m. Coffee turned into lunch. Somehow, by the time we said goodbye, it was 8 p.m.
+Anyway, we sat outside a coffee shop for nine fucking hours.
 
-When I got home that night, I realized I’d just spent nine hours with Roz and I already wanted to spend more time with her.
+I got home and already wanted to see her again.
 
-I’d catch myself thinking about some joke she’d made and laughing all over again. She’s so naturally funny. I started looking forward to seeing her name pop up on my phone.
+## How this started
 
-I knew I wanted her in my life. In what capacity? At that point, it didn’t really matter to me.
+I wanted to make Roz a little GIF of the two of us sitting outside Ramone’s drinking coffee. Somewhere along the way I got pretty particular about the fact that her Yaris is a two-door and the bike needed to be facing the other direction. Also, apparently her car is Galaxy Silver. I could’ve sworn it was blue.
 
-## Why the world speeds up
+The part I really wanted to get across was how little sense I had of how long we’d been sitting there. I figured it’d be funny if you could watch the sun go down, the lights come on at Ramone’s and the sun come back up again and we’d still be in the middle of the same conversation.
 
-This started as a GIF of two cats talking over coffee. I kept thinking about how to get nine hours into a little loop. I wanted you to be able to see how much time had passed while we were busy losing track of it.
+That’s what the **Time Warp** button does. The page starts at whatever time it is where you are. Hit the button and a whole day goes by in 24 seconds. Hit it again to go back to your local time.
 
-So I gave the conversation its own clock. Press **Time Warp** and you can watch an entire day go by in the time it takes us to finish a couple of jokes.
+## The letter
 
-## Try it
+I ended up writing Roz a letter about that afternoon. And since I’d already gone through the trouble of putting a coffee shop on the internet, I figured I might as well have somebody deliver it.
 
-Open the page and give the sky a second. It follows the time on your device. If the browser can’t read the clock, the scene starts at 11 a.m., right around the time our date began.
+Keep an eye on the sidewalk behind the bike. Once the mailman drops it off you can click or tap the envelope to read it. Reload the page if you missed him. If you have reduced motion turned on, the letter’s already there.
 
-Press **Time Warp** and watch the light change on the café. A full day passes in 24 seconds. The gulls fly by, the windows light up, and we’re still standing there with our coffee. Press it again and the sky takes the shortest route back to your local time, easing to a stop as it catches up.
-
-Keep an eye on the roof. There’s one other little guy who gets to take his time.
-
-## Getting the conversation right
+## A few things I got hung up on
 
 I spent a surprising amount of time trying to keep my shirt attached to my shorts.
 
-Early versions moved pieces of each character separately. When one of us laughed, a few pixels around a mouth or a waist would slide out of place. I ended up giving each of us five complete poses.
+Moving individual parts of the cats around got a little weird when they laughed. Here’s what the animation ended up using instead.
 
-![Daniel holding coffee, sipping, gesturing, laughing, and raising his cup](docs/assets/daniel.png)
-![Roz in the same five poses](docs/assets/roz.png)
+![Daniel’s five coffee poses](docs/assets/daniel.png)
+![Roz’s five coffee poses](docs/assets/roz.png)
 
-Each row is a sprite sheet. Every 410 milliseconds, the animation picks one pose from each row. We each have a separate sequence of 22 beats, so one of us can take a sip while the other is talking. On beat 12 we both raise our cups.
+Each of us has five poses and a [sequence of 22 beats](docs/js/settings.js). Every 410 milliseconds the animation picks the next pose for each of us. We both raise our cups on beat 12. There’s a [test](tests/scene.test.js) for that.
 
-There’s even a test to make sure we never miss the toast.
+The bike was another one. It’s part of the background, so anything drawn over that image ends up in front of the bike. I wanted the frog walking down the sidewalk behind it. If you’re wondering why there are so many coordinates at the bottom of [mail.js](docs/js/mail.js), that’s the outline of the bike and the rack. The gaps let the original artwork show through as he walks by.
 
-## How the world speeds up
+Then I noticed he was floating over the planter.
 
-The trick is giving the scene two clocks.
+His feet are a little lower now. He also walks three times faster during Time Warp. The [clock](docs/js/clock.js) keeps track of how much ground he’s covered so he can pick up the pace halfway through a delivery and slow back down without skipping a step. The envelope speeds up with him. The two of us keep talking at our usual pace.
 
-- **The world clock** starts at local time. It controls the sun, moon, lighting, and how quickly the wildlife moves. During Time Warp, the animals cover ground about 8.5 times faster. Their wings use a slower rhythm so you can still see them flap.
-- **The conversation clock** measures elapsed time. It keeps our gestures, laughs, and coffee breaks at the same pace no matter how many sunsets go by. The rooftop penguin borrows this clock too.
+The letter itself stays still. I like the pixel lettering, but I also know how long that letter is. So the greeting and my name use [Pixelify Sans](docs/fonts/pixelify-sans-LICENSE.txt) and the rest uses [Chakra Petch](docs/fonts/chakra-petch-LICENSE.txt).
 
-Drawing order matters. [The animation loop](docs/js/main.js) paints the world onto a separate canvas, applies the warp effect, then draws the penguin and the two of us on top. That’s why the street can ripple without bending our faces.
+## Running it locally
 
-The reset has a small wrinkle. If the sky says 11 p.m. and your phone says 1 a.m., the [clock](docs/js/clock.js) moves two hours forward through midnight. Swap those times and it goes two hours backward. The wildlife remembers its recent routes so a squirrel can retrace its steps on the way back.
+I’ve been using this project to get some practice with JavaScript and Git. The site is plain HTML, CSS and JavaScript. The animation runs on Canvas.
 
-## Details I wanted to keep
-
-The pale blue two-door Yaris, the gray road bike, Roz’s neon beanie, and my Hawaiian shirt all made it into the pixel art. I even flipped the sun and moon after realizing the view faces north. They rise on the Yaris side and set on the bike side. I took one liberty and kept both arcs visible above the café.
-
-I also wanted the street to reward a second look. The [wildlife code](docs/js/wildlife/) shuffles three squirrel routes and three kinds of birds. A squirrel might pause beside the car or bound across the crosswalk. Stay through dusk and the butterflies give way to fireflies.
-
-## Run it locally
-
-I built this as a way to practice JavaScript, Git, and publishing a small site on GitHub Pages. The site uses HTML, CSS, and the Canvas API. Node runs the local server and tests. There’s no dependency install or build step.
-
-From the project folder with Node.js 22 or newer, run
+With Node.js 22 or newer, run these from the project folder.
 
 ```sh
+npm test
 npm run dev
 ```
 
-Open [the local site](http://127.0.0.1:8080). Run `npm test` in a second terminal.
+Open [127.0.0.1:8080](http://127.0.0.1:8080). There’s nothing to install. GitHub Pages serves [docs](docs/) from the `main` branch.
 
-For a quick experiment, change `cycleSeconds` from `24` to `12` in [settings.js](docs/js/settings.js), refresh, and press **Time Warp**. Watch how many sunsets go by between toasts.
+If you’re curious about the Git history, the mailman was my excuse to practice branching and merging from the command line. The letter got its own commit. So did the rainbow next to Roz’s name.
 
-The [docs folder](docs/) contains the entire site. To publish it with GitHub Pages, select the `main` branch and `/docs` as the publishing source.
+## Artwork
+
+I used ChatGPT to help create the pixel art.
