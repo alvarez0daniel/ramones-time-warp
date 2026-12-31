@@ -42,7 +42,14 @@ let start;
 const clamp = n => Math.min(1,Math.max(0,n));
 // Tint only the postal sprites, leaving the baked scenery untouched.
 const mailLayer = document.createElement('canvas');
-mailLayer.width = 124;
+const boxX = 221;
+const stopX = boxX - 43;
+const distance = stopX + 32; // Start beyond the left edge.
+const walkSeconds = 5;
+const arrival = .8 + walkSeconds;
+const delivery = arrival + .7;
+const departure = delivery + .75;
+mailLayer.width = boxX + 32;
 mailLayer.height = 180;
 const c = mailLayer.getContext('2d');
 const offsetY = -53;
@@ -50,8 +57,8 @@ const offsetY = -53;
 export function drawMail(world, layout, now, reduced, { gold, night }, displayWidth) {
   c.clearRect(0,0,mailLayer.width,mailLayer.height);
   start ??= now;
-  const t = reduced ? 10 : (now-start)/1000;
-  const delivered = t >= 4.5;
+  const t = reduced ? departure + walkSeconds : (now-start)/1000;
+  const delivered = t >= delivery;
   c.save();
 
   sidewalk(c);
@@ -76,6 +83,7 @@ export function drawMail(world, layout, now, reduced, { gold, night }, displayWi
     c.restore();
   }
   // Enamel post box on the sidewalk.
+  c.save(); c.translate(boxX-95,0);
   rect(75,216,40,4,'#291c5066');
   panel(90,186,10,31,'#793958'); rect(92,193,2,20,'#d78266');
   panel(82,211,26,7,'#ab4054');
@@ -85,12 +93,13 @@ export function drawMail(world, layout, now, reduced, { gold, night }, displayWi
   rect(105,169,5,24,'#97294a'); rect(82,173,26,6,ink);
   rect(83,172,24,2,'#ffbc79'); panel(88,182,14,9,'#ffe5ad');
   rect(92,186,6,1,'#a95156');
-  if(t<8.4) {
-    const returning = t > 5.25;
-    const progress = clamp((t - (returning ? 5.25 : .8))/3);
-    const travel = progress*84;
-    const x = Math.round(returning ? 52-travel : -32+travel);
-    // Six 14-pixel steps. The supporting foot cancels the body's travel.
+  c.restore();
+  if(t < departure + walkSeconds) {
+    const returning = t > departure;
+    const progress = clamp((t - (returning ? departure : .8))/walkSeconds);
+    const travel = progress*distance;
+    const x = Math.round(returning ? stopX-travel : -32+travel);
+    // Fifteen 14-pixel steps. The supporting foot cancels the body's travel.
     const phase = (travel/14 + .5) % 2;
     const bob = Math.round(2*Math.sin(Math.PI*(phase%1))**2);
     c.save(); c.translate(x,218); if(returning)c.scale(-1,1);
@@ -107,38 +116,39 @@ export function drawMail(world, layout, now, reduced, { gold, night }, displayWi
     carrier.forEach((row,j)=>[...row].forEach((key,i)=>{
       if(key!=='.')rect(i*2-20,j*2-54-bob,2,2,palette[key]);
     }));
-    const reach = clamp((t-3.8)/.48)-clamp((t-4.5)/.42);
+    const reach = clamp((t-arrival)/.48)-clamp((t-delivery)/.42);
     rect(12,-31-2*reach-bob,9+7*reach,13+2*reach,ink);
     rect(14,-29-2*reach-bob,5+7*reach,9+2*reach,palette.a);
     panel(15+7*reach,-32-reach-bob,10,10,palette.h);
     c.restore();
     if(!delivered) {
-      const pass=clamp((t-3.8)/.7);
+      const pass=clamp((t-arrival)/.7);
       envelope(x+21+22*pass,185-bob-9*pass,1);
     }
   }
   if(delivered) {
-    const y = 176-30*clamp((t-4.5)*2)+(reduced?0:Math.round(2*Math.sin(t*3)));
-    envelope(95,y,2);
+    const y = 176-30*clamp((t-delivery)*2)+(reduced?0:Math.round(2*Math.sin(t*3)));
+    envelope(boxX,y,2);
     for(const side of [-1,1]){
       const dy=y+side*6;
-      rect(95+side*20-3,dy,7,2,'#ffce53');
-      rect(95+side*20,dy-3,1,8,'#fffacd');
+      rect(boxX+side*20-3,dy,7,2,'#ffce53');
+      rect(boxX+side*20,dy-3,1,8,'#fffacd');
     }
     target.hidden=false;
     const scale=displayWidth/layout.width;
-    target.style.left='calc(50% - '+((layout.width/2-95)*scale)+'px)';
-    target.style.top=(layout.top+y+offsetY)/layout.height*100+'%';
-    target.style.width=40*scale+'px';
-    target.style.height=66/layout.height*100+'%';
+    target.style.left='calc(50% - '+((layout.width/2-boxX)*scale)+'px)';
+    // Cover both the floating envelope and the whole mailbox.
+    target.style.top=(layout.top+120)/layout.height*100+'%';
+    target.style.width=Math.max(48,48*scale)+'px';
+    target.style.height=100/layout.height*100+'%';
   }
   c.restore();
   c.save();
   c.globalCompositeOperation = 'source-atop';
   c.fillStyle = 'rgba(255,131,84,' + gold*.21 + ')';
-  c.fillRect(0,0,124,180);
+  c.fillRect(0,0,mailLayer.width,mailLayer.height);
   c.fillStyle = 'rgba(24,30,105,' + night*.54 + ')';
-  c.fillRect(0,0,124,180);
+  c.fillRect(0,0,mailLayer.width,mailLayer.height);
   c.restore();
   world.drawImage(mailLayer,0,layout.top);
 }

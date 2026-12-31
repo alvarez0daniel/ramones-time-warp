@@ -53,8 +53,8 @@ function animate(now) {
   drawPenguin(screen, layout, now);
 
   // The conversation uses elapsed milliseconds, independent of the sky.
-  drawCharacter(art.daniel, daniel, 104, now);
-  drawCharacter(art.roz, roz, 201, now);
+  drawCharacter(art.daniel, daniel, 72, now);
+  drawCharacter(art.roz, roz, 258, now);
   drawCaption(screen, layout);
 }
 
