@@ -1,3 +1,4 @@
+import { withHoops } from './hoops.js';
 import { drawMail } from './mail.js';
 import { drawPenguin } from './penguin.js';
 import { createClock } from './clock.js';
@@ -26,7 +27,7 @@ async function loadArt() {
     const image = new Image();
     image.src = './assets/' + name + '.png';
     await image.decode();
-    images[name] = image;
+    images[name] = name === 'roz' ? withHoops(image) : image;
   }));
   return images;
 }

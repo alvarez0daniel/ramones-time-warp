@@ -20,6 +20,8 @@ That’s what the **Time Warp** button does. The page starts at whatever time it
 
 I looked up [the moon over Eureka that Saturday](https://aa.usno.navy.mil/api/rstt/oneday?date=2026-11-28&coords=40.8,-124.16&tz=-8). It was a waning gibbous, about three quarters lit. So when you hit Time Warp, every night you get the moon from November 28.
 
+One more detail I had to get right was Roz’s [big silver hoops](docs/js/hoops.js). When she raises her coffee or gestures, her sleeve gets in the way of one of them.
+
 ## The letter
 
 I ended up writing Roz a letter about that afternoon. And since I’d already gone through the trouble of putting a coffee shop on the internet, I figured I might as well have somebody deliver it.
